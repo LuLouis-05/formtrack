@@ -371,7 +371,9 @@
 
   <!-- Core App Logic -->
   <script>
-    const API_BASE = "http://127.0.0.1:8000";
+    const API_BASE = ["https://formtrack-7j6b.onrender.com", "localhost"].includes(window.location.hostname)
+  ? "http://127.0.0.1:8000"
+  : "https://formtrack-7j6b.onrender.com";
     let currentExercise = "Squat";
     let repCount = 0;
     let seconds = 0;

@@ -182,6 +182,10 @@ def get_stats(current_user: dict = Depends(get_current_user)):
         "history": rows
     }
 
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
 @app.post("/api/feedback")
 def submit_feedback(fb: FeedbackCreate):
     conn = sqlite3.connect(DB_NAME)
@@ -193,3 +197,5 @@ def submit_feedback(fb: FeedbackCreate):
     conn.commit()
     conn.close()
     return {"message": "ขอบคุณสำหรับข้อเสนอแนะ"}
+
+    
